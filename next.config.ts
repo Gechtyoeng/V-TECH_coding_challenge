@@ -5,8 +5,6 @@ const nextConfig: NextConfig = {
   experimental: {
     agentUpgrade: false,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
