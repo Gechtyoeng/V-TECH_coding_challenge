@@ -8,7 +8,7 @@ import {
 } from "@/lib/todo/api-client";
 import type { Todo } from "@/lib/todo/types";
 import { normalizeTodoText } from "@/lib/todo/validation";
-
+import { useTodoRealtime } from "./useTodoRealTime";
 /** Returns a copy of the list with the todo that has the same id replaced. */
 const replaceById = (todos: Todo[], saved: Todo) =>
   todos.map((t) => (t.id === saved.id ? saved : t));
@@ -45,6 +45,10 @@ export function useTodos() {
   useEffect(() => {
     loadTodos();
   }, [loadTodos]);
+
+  useTodoRealtime({
+    onChange: loadTodos,
+  });
 
   /** Tries loading again after an error. */
   const retryLoad = useCallback(() => {
