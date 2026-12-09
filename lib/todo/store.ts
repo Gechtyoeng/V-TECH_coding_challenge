@@ -1,4 +1,5 @@
-import { memoryTodoStore } from "./memory-store";
+// import { memoryTodoStore } from "./memory-store";
+import { supabaseTodoStore } from "./supabase-store";
 import type { Todo, UpdateTodoInput } from "./types";
 
 /**
@@ -17,6 +18,9 @@ export interface TodoStore {
   remove(id: string): Promise<Todo | null>;
 }
 
+// export function getTodoStore(): TodoStore {
+//   return memoryTodoStore;
+// }
 export function getTodoStore(): TodoStore {
-  return memoryTodoStore;
+  return supabaseTodoStore;
 }
