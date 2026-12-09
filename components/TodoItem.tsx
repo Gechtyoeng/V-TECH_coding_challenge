@@ -30,7 +30,7 @@ export function TodoItem({
       } ${isPending ? "opacity-50" : ""}`}
     >
       <span
-        className={`flex-1 break-words ${
+        className={`flex-1 wrap-break-word ${
           todo.isCompleted ? "text-gray-500 line-through" : ""
         }`}
       >
