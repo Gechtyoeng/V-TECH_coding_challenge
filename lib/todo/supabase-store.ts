@@ -1,8 +1,17 @@
+
 import { supabase } from "@/lib/supabase/server";
-import type { Todo, UpdateTodoInput } from "./types";
+import type { Todo } from "./types";
 import type { TodoStore } from "./store";
 
-function mapTodo(row: any): Todo {
+// Represents the structure of a row in the Supabase todos table.
+type TodoRow = {
+    id: string;
+    todo: string;
+    is_completed: boolean;
+    created_at: string;
+};
+
+function mapTodo(row: TodoRow): Todo {
     return {
         id: row.id,
         todo: row.todo,
